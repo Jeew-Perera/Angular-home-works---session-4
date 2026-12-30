@@ -1,0 +1,67 @@
+<div class="card">
+  <h2>Reactive Employee Registration</h2>
+  <p>Values and validation rules are defined in TypeScript.</p>
+
+  <form [formGroup]="employeeForm" novalidate  (ngSubmit)="save()">
+
+    <label>Full name</label>
+    <input type="text" formControlName="fullName">
+    <small *ngIf="showError('fullName')">
+        <span *ngIf="f.fullName.hasError('required')">Name is required.</span>
+        <span *ngIf="f.fullName.hasError('minlength')">At least 3 characters.</span>
+    </small>
+
+    <label>Email *</label>
+    <input type="email" formControlName="email" />
+    <small *ngIf="showError('email')">
+      <span *ngIf="f.email.hasError('required')">Email is required.</span>
+      <span *ngIf="f.email.hasError('email')">Invalid email format.</span>
+    </small>
+
+    <label>Confirm Email </label>
+    <input type="email" formControlName="confirmEmail" />
+    <small *ngIf="showError('confirmEmail') ||
+      (employeeForm.hasError('emailsMismatch') &&
+       (f.confirmEmail.touched || submitted))">
+      Email confirmation must be valid and match the email above.
+    </small>
+
+    <label>Age </label>
+    <input type="number" formControlName="age" />
+    <small *ngIf="showError('age')">
+      Age is required and must be at least 18.
+    </small>
+
+    <label>Department *</label>
+    <select formControlName="department">
+      <option value="">Choose department</option>
+      <option *ngFor="let d of departments" [value]="d">{{ d }}</option>
+    </select>
+    <small *ngIf="showError('department')">Department is required.</small>
+
+    <label class="check"><input type="checkbox"
+      formControlName="acceptTerms" /> I agree to the terms *</label>
+    <small *ngIf="showError('acceptTerms')">
+      You must accept the terms.
+    </small>
+
+    <div class="actions">
+      <button type="submit">Register</button>
+      <button type="button" (click)="clear()">Reset</button>
+      <button type="button" (click)="fillSample()">setValue demo</button>
+      <button type="button" (click)="updateNameOnly()">patchValue demo</button>
+    </div>
+
+  </form>
+
+   <p>Valid: {{ employeeForm.valid }} |
+     Touched: {{ employeeForm.touched }} |
+     Dirty: {{ employeeForm.dirty }} |
+     Pristine: {{ employeeForm.pristine }}</p>
+  <h3>Registered Employees ({{ employees.length }})</h3>
+  
+  <ul><li *ngFor="let e of employees">
+    {{ e.id }} - {{ e.fullName }} - {{ e.email }} - {{ e.department }}
+  </li></ul>
+
+</div>
